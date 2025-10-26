@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Moment for Alizy 💖</title>
+<style>
+  * {margin: 0; padding: 0; box-sizing: border-box;}
+  body {
+    background: linear-gradient(135deg, #000428, #004e92);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Poppins", sans-serif;
+    color: #fff;
+  }
+
+  /* Popup */
+  #popup {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    flex-direction: column;
+  }
+  #popup button {
+    background: #ff4081;
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 0 20px #ff4081;
+  }
+
+  /* Animation Box */
+  .wish-box {
+    opacity: 0;
+    transform: scale(0.5);
+    animation: showBox 2s forwards;
+    background: rgba(255,255,255,0.1);
+    border: 2px solid #00e6e6;
+    border-radius: 20px;
+    padding: 40px;
+    text-align: center;
+    box-shadow: 0 0 30px #00e6e6;
+  }
+  @keyframes showBox {
+    to {opacity: 1; transform: scale(1);}
+  }
+
+  /* Name */
+  .name {
+    font-size: 3rem;
+    font-weight: bold;
+    color: #ff9efc;
+    text-shadow: 0 0 20px #ff33cc, 0 0 40px #ff66ff;
+    opacity: 0;
+    animation: fadeInName 2s 2s forwards;
+  }
+  @keyframes fadeInName {
+    to {opacity: 1;}
+  }
+
+  /* Background Animation (Stars) */
+  .stars {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    animation: moveStars 10s linear infinite;
+  }
+  @keyframes moveStars {
+    0% {transform: translateY(0);}
+    100% {transform: translateY(100vh);}
+  }
+
+  /* Final Wishing Text */
+  .final {
+    font-size: 2rem;
+    color: #00e6ff;
+    text-align: center;
+    opacity: 0;
+    animation: showFinal 2s 4s forwards;
+  }
+  @keyframes showFinal {
+    to {opacity: 1;}
+  }
+
+  /* Developer Watermark */
+  .watermark {
+    position: absolute;
+    bottom: 10px;
+    right: 20px;
+    font-size: 14px;
+    color: #aaa;
+  }
+</style>
+</head>
+<body>
+
+<div id="popup">
+  <h2>🎉 Special Surprise 🎉</h2>
+  <p>Tap the button to begin the magic ✨</p>
+  <button onclick="startAnimation()">Start</button>
+</div>
+
+<audio id="bg-music" src="https://cdn.pixabay.com/download/audio/2024/04/02/audio_7f1ed13c3a.mp3?filename=india-song-hindi-424505.mp3"></audio>
+
+<div class="wish-box" id="wishBox" style="display:none;">
+  <h1>💖 Happy Moments 💖</h1>
+  <p>For the one who brings light to my life...</p>
+  <div class="name">Alizy 🌸</div>
+  <div class="final">You are my everything 💫</div>
+</div>
+
+<div class="watermark"> Created By C9 Shani Ethical Hacker © 2025</div>
+
+<script>
+function startAnimation() {
+  document.getElementById('popup').style.display = 'none';
+  const box = document.getElementById('wishBox');
+  box.style.display = 'block';
+  document.getElementById('bg-music').play();
+
+  // Stars animation
+  for (let i = 0; i < 80; i++) {
+    let star = document.createElement('div');
+    star.classList.add('stars');
+    star.style.left = Math.random() * window.innerWidth + 'px';
+    star.style.top = Math.random() * window.innerHeight + 'px';
+    star.style.animationDuration = (5 + Math.random() * 5) + 's';
+    document.body.appendChild(star);
+  }
+}
+</script>
+</body>
+</html>
